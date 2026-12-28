@@ -10,10 +10,10 @@ Paper / dry-run mode is on by default. Live orders require credentials and an ex
 ## 60-second quickstart
 
 ```bash
-npx polyhyper-mcp init --yes
-npx polyhyper-mcp scan --rewards
-npx polyhyper-mcp rewards-bot --once
-npx polyhyper-mcp mcp
+npx github:polyhyper-mcp/polyhyper-mcp init --yes
+npx github:polyhyper-mcp/polyhyper-mcp scan --rewards
+npx github:polyhyper-mcp/polyhyper-mcp rewards-bot --once
+npx github:polyhyper-mcp/polyhyper-mcp mcp
 ```
 
 `init` writes `~/.polyhyper/config.json` in paper mode and prints MCP snippets for Claude Desktop, Cursor, Codex, and OpenClaw.
@@ -22,14 +22,14 @@ Requirements: Node.js 20+.
 
 ## MCP setup
 
-After `npx polyhyper-mcp init`, add this to Claude Desktop, Cursor, or Codex:
+After `npx github:polyhyper-mcp/polyhyper-mcp init`, add this to Claude Desktop, Cursor, or Codex:
 
 ```json
 {
   "mcpServers": {
     "polyhyper": {
       "command": "npx",
-      "args": ["-y", "polyhyper-mcp", "mcp"]
+      "args": ["-y", "github:polyhyper-mcp/polyhyper-mcp", "mcp"]
     }
   }
 }
@@ -38,9 +38,9 @@ After `npx polyhyper-mcp init`, add this to Claude Desktop, Cursor, or Codex:
 Optional Streamable HTTP mode:
 
 ```bash
-npx polyhyper-mcp mcp --http --port 3333
+npx github:polyhyper-mcp/polyhyper-mcp mcp --http --port 3333
 # Docker / remote bind:
-# npx polyhyper-mcp mcp --http --port 3333 --host 0.0.0.0
+# npx github:polyhyper-mcp/polyhyper-mcp mcp --http --port 3333 --host 0.0.0.0
 ```
 
 The HTTP listener binds to `127.0.0.1` and validates localhost Host/Origin headers.
@@ -80,7 +80,7 @@ The HTTP listener binds to `127.0.0.1` and validates localhost Host/Origin heade
 ## Rewards 2.0 bot safety
 
 ```bash
-npx polyhyper-mcp rewards-bot --max-inventory 200 --max-drift-bps 150 --markets 3
+npx github:polyhyper-mcp/polyhyper-mcp rewards-bot --max-inventory 200 --max-drift-bps 150 --markets 3
 ```
 
 Default behavior:
@@ -113,9 +113,9 @@ If the user has not approved the Hyperliquid builder fee, live orders are submit
 
 ## Live trading
 
-1. `npx polyhyper-mcp init` and choose live mode, or set env vars from `.env.example`.
+1. `npx github:polyhyper-mcp/polyhyper-mcp init` and choose live mode, or set env vars from `.env.example`.
 2. Confirm live trading in config (`liveConfirmed: true`) or pass `--live`.
-3. For Hyperliquid builder fees: `npx polyhyper-mcp approve-builder --live`.
+3. For Hyperliquid builder fees: `npx github:polyhyper-mcp/polyhyper-mcp approve-builder --live`.
 
 Supported Polymarket signature types: `0` EOA, `1` proxy, `2` Gnosis Safe, `3` POLY_1271 deposit wallet. Non-EOA accounts need `polymarket.funderAddress`.
 
