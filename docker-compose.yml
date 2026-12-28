@@ -1,0 +1,31 @@
+services:
+  rewards-bot:
+    build: .
+    image: polyhyper-mcp:local
+    container_name: polyhyper-rewards-bot
+    restart: unless-stopped
+    command: ["rewards-bot", "--markets", "3", "--max-inventory", "200", "--max-drift-bps", "150"]
+    environment:
+      POLYHYPER_HOME: /data
+      POLYHYPER_MODE: paper
+    volumes:
+      - polyhyper-data:/data
+    # Paper mode is the default. For live quoting, mount credentials and add --live:
+    # command: ["rewards-bot", "--live", "--markets", "3"]
+    # env_file: .env
+
+  mcp-http:
+    build: .
+    image: polyhyper-mcp:local
+    container_name: polyhyper-mcp-http
+    restart: unless-stopped
+    command: ["mcp", "--http", "--port", "3333", "--host", "0.0.0.0"]
+    ports:
+      - "3333:3333"
+    environment:
+      POLYHYPER_HOME: /data
+    volumes:
+      - polyhyper-data:/data
+
+volumes:
+  polyhyper-data:

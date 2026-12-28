@@ -1,0 +1,11 @@
+{
+  "name": "polyhyper-mcp",
+  "description": "MCP server and CLI for Polymarket CLOB V2 / Perps and Hyperliquid Perps / HIP-3, with a paper-default Liquidity Rewards 2.0 maker bot.",
+  "runtime": "node",
+  "command": "npx",
+  "args": ["-y", "polyhyper-mcp", "mcp"],
+  "transport": "stdio",
+  "license": "MIT",
+  "repository": "https://github.com/polyhyper-mcp/polyhyper-mcp",
+  "version": "0.1.0"
+}

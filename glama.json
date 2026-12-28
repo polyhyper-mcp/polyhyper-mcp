@@ -1,0 +1,27 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "polyhyper-mcp",
+  "description": "Polymarket + Hyperliquid MCP server with paper-default trading tools and a Liquidity Rewards 2.0 starter bot.",
+  "license": "MIT",
+  "repository": "https://github.com/polyhyper-mcp/polyhyper-mcp",
+  "categories": [
+    "finance",
+    "trading"
+  ],
+  "tools": [
+    "polymarket_search_markets",
+    "polymarket_orderbook",
+    "polymarket_rewards_scan",
+    "polymarket_place_order",
+    "polymarket_cancel_order",
+    "polymarket_positions",
+    "polymarket_perps_markets",
+    "polymarket_perps_funding",
+    "hyperliquid_markets",
+    "hyperliquid_funding",
+    "hyperliquid_positions",
+    "hyperliquid_place_order",
+    "hyperliquid_cancel_order",
+    "cross_venue_funding_compare"
+  ]
+}

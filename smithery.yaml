@@ -1,0 +1,28 @@
+name: polyhyper-mcp
+description: MCP server for Polymarket CLOB V2, Polymarket Perps, Hyperliquid perps, and HIP-3, plus a paper-default Rewards 2.0 maker bot.
+homepage: https://github.com/polyhyper-mcp/polyhyper-mcp
+license: MIT
+version: 0.1.0
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      polymarketPrivateKey:
+        type: string
+        description: Optional Polymarket private key for live trading
+      hyperliquidPrivateKey:
+        type: string
+        description: Optional Hyperliquid private key for live trading
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'polyhyper-mcp', 'mcp'],
+      env: {
+        POLYMARKET_PRIVATE_KEY: config.polymarketPrivateKey,
+        HYPERLIQUID_PRIVATE_KEY: config.hyperliquidPrivateKey
+      }
+    })
+  exampleConfig:
+    polymarketPrivateKey: ""
+    hyperliquidPrivateKey: ""

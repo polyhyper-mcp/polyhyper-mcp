@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.polyhyper-mcp/polyhyper-mcp",
+  "title": "polyhyper-mcp",
+  "description": "MCP server, CLI, and Polymarket Rewards 2.0 maker bot for Polymarket CLOB V2/Perps and Hyperliquid Perps/HIP-3.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/polyhyper-mcp/polyhyper-mcp",
+  "repository": {
+    "url": "https://github.com/polyhyper-mcp/polyhyper-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "polyhyper-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the MCP server over stdio"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "POLYMARKET_PRIVATE_KEY",
+          "description": "Optional Polymarket wallet private key for live CLOB trading. Paper mode does not need it.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "HYPERLIQUID_PRIVATE_KEY",
+          "description": "Optional Hyperliquid wallet private key for live trading. Paper mode does not need it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tools": [
+        "polymarket_search_markets",
+        "polymarket_orderbook",
+        "polymarket_rewards_scan",
+        "polymarket_place_order",
+        "polymarket_cancel_order",
+        "polymarket_positions",
+        "polymarket_perps_markets",
+        "polymarket_perps_funding",
+        "hyperliquid_markets",
+        "hyperliquid_funding",
+        "hyperliquid_positions",
+        "hyperliquid_place_order",
+        "hyperliquid_cancel_order",
+        "cross_venue_funding_compare"
+      ]
+    }
+  }
+}
